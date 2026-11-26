@@ -46,7 +46,6 @@
     {"@type": "AdministrativeArea", "name": "Val-d'Oise"}
   ],
   "address": {"@type": "PostalAddress", "addressRegion": "Île-de-France", "addressCountry": "FR"},
-  "priceRange": "€€",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Travaux d'étanchéité",
@@ -68,15 +67,15 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Combien coûte une réfection de toiture-terrasse ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend du système, de la surface et de l'état du support. Pour donner un ordre d'idée, une réfection se situe le plus souvent entre 80 et 180 € HT le m², fourni posé. Le prix exact se fixe après la visite, qui est gratuite."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend du système, de la surface, de l'état du support et de l'accès au toit. Le prix se fixe après la visite, qui est gratuite, et le devis détaille chaque poste."}},
     {"@type": "Question", "name": "Combien de temps dure une étanchéité ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Bien posée et entretenue, entre 15 et 25 ans selon le système. Un nettoyage des évacuations et un coup d'œil aux relevés une fois par an suffisent souvent à éviter les mauvaises surprises."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Bien posée et entretenue, entre 15 et 25 ans selon le système. Un nettoyage des évacuations et un coup d'œil aux relevés une fois par an permettent de repérer un relevé décollé avant qu'il ne fuie."}},
     {"@type": "Question", "name": "Intervenez-vous en urgence sur une fuite ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Oui. Choisissez « Fuite en cours » dans le formulaire ou écrivez à lhdhsolutions@hotmail.com avec quelques photos. Les fuites passent avant le reste."}},
     {"@type": "Question", "name": "Bitume ou résine, que choisir ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Sur une toiture-terrasse en béton, le bicouche bitume modifié reste la solution la plus courante. La résine est plus adaptée aux balcons, aux terrasses circulables, aux parkings et aux formes compliquées. On vous conseille après avoir vu le support."}},
     {"@type": "Question", "name": "Jusqu'où vous déplacez-vous ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150 km autour de Paris pour les particuliers. Pour les entreprises et les copropriétés, la distance n'est pas un problème."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150 km autour de Paris pour les particuliers. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, nous pouvons souvent nous déplacer."}}
   ]
 }
 </script>
@@ -155,7 +154,6 @@ p + p { margin-top:.9rem; }
 /* Haut de page */
 .hero { padding:calc(var(--nav-h) + 48px) 0 64px; }
 .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
-.hero-place { font-weight:600; color:var(--muted); margin-bottom:1rem; }
 h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem; }
 .hero-lead { font-size:1.2rem; line-height:1.6; color:var(--body); max-width:34rem; }
 .hero-actions { display:flex; gap:.8rem; flex-wrap:wrap; margin:2rem 0 1.1rem; }
@@ -168,6 +166,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .sec-off { background:var(--off); }
 .sec-navy { background:var(--navy); color:#fff; }
 .sec-navy h2, .sec-navy h3 { color:#fff; }
+.sec-navy h2 { margin-bottom:2.2rem; }
 .intro { max-width:40rem; color:var(--body); margin-bottom:2.4rem; }
 .sec-navy .intro { color:rgba(255,255,255,.82); }
 
@@ -191,8 +190,8 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .gallery { list-style:none; columns:3 260px; column-gap:14px; }
 .gallery li { break-inside:avoid; margin-bottom:14px; }
 .gallery figure { position:relative; }
-.gallery button { all:unset; display:block; width:100%; cursor:zoom-in; }
-.gallery button:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
+.gallery a { display:block; cursor:zoom-in; }
+.gallery a:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
 .gallery img { width:100%; border-radius:4px; background:var(--off); }
 .gallery figcaption { font-size:.92rem; color:var(--muted); padding:.45rem 0 0; }
 
@@ -221,9 +220,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .steps p { color:rgba(255,255,255,.85); }
 
 /* Normes */
-.dtu { columns:1; list-style:none; margin-top:1.2rem; }
-.dtu li { break-inside:avoid; padding:.45rem 0; border-bottom:1px solid var(--line); color:var(--body); }
-.dtu b { color:var(--ink); display:inline-block; min-width:5.6rem; }
 
 /* Avis */
 .quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5rem; }
@@ -251,8 +247,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .coords small { display:block; font-size:.88rem; color:var(--muted); }
 .coords a, .coords strong { font-weight:600; color:var(--ink); text-decoration:none; }
 .coords a:hover { text-decoration:underline; }
-.form { background:#fff; border:1px solid var(--line); padding:clamp(1.3rem,3vw,2.2rem); border-radius:4px; }
-.form h3 { font-size:1.6rem; }
+.form { background:var(--off); border:1px solid var(--line); padding:clamp(1.3rem,3vw,2.2rem); border-radius:4px; }
 .form-sub { color:var(--muted); margin-bottom:1.4rem; }
 .row { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; }
 .f { margin-bottom:1rem; }
@@ -267,7 +262,14 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .f [aria-invalid="true"] { border-color:#B91C1C; }
 .err { display:block; font-size:.9rem; color:#B91C1C; margin-top:.3rem; }
 .err:empty { display:none; }
-.hint { font-size:.92rem; color:var(--muted); margin:-.4rem 0 1rem; }
+.hint { font-size:.92rem; color:var(--muted); margin-top:.35rem; }
+.contact-pair { border:0; margin:0 0 .4rem; }
+.contact-pair legend { font-weight:600; font-size:.97rem; color:var(--ink); margin-bottom:.5rem; }
+.contact-pair .err { margin:-.5rem 0 .8rem; }
+.more { margin:.2rem 0 1rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.more summary { cursor:pointer; padding:.8rem 0; font-weight:600; color:var(--navy); }
+.more[open] summary { margin-bottom:.4rem; }
+.f label .opt, .more .opt { font-weight:400; color:var(--muted); }
 .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .privacy { font-size:.9rem; color:var(--muted); margin:.2rem 0 1rem; }
 .submit { width:100%; }
@@ -328,7 +330,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   .gallery figcaption { font-size:.85rem; }
   .steps { grid-template-columns:1fr; gap:1.4rem; }
   .facts li { grid-template-columns:1fr; gap:.1rem; }
-  .dtu { columns:1; }
   .row { grid-template-columns:1fr; }
   .foot { grid-template-columns:1fr; }
   .lb-prev, .lb-next { top:auto; bottom:16px; transform:none; }
@@ -338,6 +339,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <body>
 
 <a class="skip" href="#main">Aller au contenu</a>
+<noscript><style>.burger{display:none!important}</style></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -378,7 +380,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   <a href="#travaux">Nos travaux</a>
   <a href="#realisations">Réalisations</a>
   <a href="#entreprise">L'entreprise</a>
-  <a href="#avis">Avis clients</a>
   <a href="#faq">Questions fréquentes</a>
   <a href="#devis" class="btn btn-cta">Demander un devis</a>
   <a data-tel href="#" class="btn btn-line" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
@@ -389,16 +390,15 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <p class="hero-place">Paris, petite et grande couronne</p>
       <h1>Étanchéité de toitures-terrasses en Île-de-France</h1>
       <p class="hero-lead">Réfection de toitures-terrasses, résine, toitures végétalisées, terrasses sur plots et bac acier. On vient voir sur place, on mesure, et vous recevez un devis détaillé dans les deux jours.</p>
       <div class="hero-actions">
         <a href="#devis" class="btn btn-cta">Demander un devis gratuit</a>
       </div>
-      <p class="hero-alt">Une fuite en cours ? <a href="#devis" data-fuite>Signalez-la ici</a>, elle passe en priorité.<br>Ou <a href="#realisations">regardez d'abord nos chantiers</a>.</p>
+      <p class="hero-alt">Une fuite en cours ? <a href="#devis" data-fuite>Signaler une fuite</a> : elle passe avant le reste.<br>Ou <a href="#realisations">regardez d'abord nos chantiers</a>.</p>
     </div>
     <figure>
-      <img src="assets/realisations/terrasse-bois-vegetalisee.webp" srcset="assets/realisations/terrasse-bois-vegetalisee-sm.webp 420w, assets/realisations/terrasse-bois-vegetalisee.webp 960w" sizes="(min-width:1000px) 460px, 92vw" width="960" height="1280" fetchpriority="high"
+      <img src="assets/realisations/terrasse-bois-vegetalisee.webp" srcset="assets/realisations/terrasse-bois-vegetalisee-sm.webp 420w, assets/realisations/terrasse-bois-vegetalisee.webp 960w" sizes="(min-width:1000px) 460px, (min-width:640px) 560px, 92vw" width="960" height="1280" fetchpriority="high"
            alt="Terrasse en bois sur une toiture, bordée de jardinières plantées et d'un garde-corps vitré">
       <figcaption>Terrasse bois et jardinières sur toiture-terrasse.</figcaption>
     </figure>
@@ -407,8 +407,8 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 
 <section class="sec sec-off" id="travaux">
   <div class="wrap">
-    <h2>Ce que nous faisons</h2>
-    <p class="intro">Le bon système dépend d'abord du support : béton, charpente métallique ou bois. Voici ce que nous posons, avec les normes qui s'appliquent.</p>
+    <h2>Nos travaux d'étanchéité</h2>
+    <p class="intro">Le système se choisit d'abord selon le support. Sous chaque technique, la norme ou l'avis technique qui encadre la pose.</p>
     <div class="trades">
       <article class="trade wide">
         <h3>Toitures sur béton</h3>
@@ -420,7 +420,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
           <li><b>Isolation inversée</b>, l'isolant posé au-dessus protège l'étanchéité. <span class="norm">DTU 43.1, avis technique de l'isolant</span></li>
           <li><b>Dalles sur plots</b>, béton ou céramique, réglées de niveau. <span class="norm">DTU 43.1</span></li>
           <li><b>Platelage bois</b> ou composite sur lambourdes. <span class="norm">DTU 43.1 et DTU 51.4</span></li>
-          <li><b>Couvertines</b> et habillage des acrotères.</li>
+          <li><b>Couvertines</b>, les protections métalliques posées sur le haut des murets.</li>
           <li><b>Résine polyuréthane</b>, circulable ou non, pour balcons, coursives et parkings. <span class="norm">Avis technique du fabricant</span></li>
         </ul>
       </article>
@@ -446,27 +446,27 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <section class="sec" id="realisations">
   <div class="wrap">
     <h2>Quelques chantiers</h2>
-    <div class="filters" role="group" aria-label="Trier les photos">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous <small>12</small></button>
-      <button class="chip" type="button" data-filter="bois" aria-pressed="false">Terrasses bois <small>4</small></button>
-      <button class="chip" type="button" data-filter="dalles" aria-pressed="false">Dalles sur plots <small>3</small></button>
-      <button class="chip" type="button" data-filter="vegetal" aria-pressed="false">Végétalisation <small>2</small></button>
-      <button class="chip" type="button" data-filter="toiture" aria-pressed="false">Toitures et couverture <small>3</small></button>
+    <div class="filters" role="group" aria-label="Trier les photos" hidden>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous <small></small></button>
+      <button class="chip" type="button" data-filter="bois" aria-pressed="false">Terrasses bois <small></small></button>
+      <button class="chip" type="button" data-filter="dalles" aria-pressed="false">Dalles sur plots <small></small></button>
+      <button class="chip" type="button" data-filter="vegetal" aria-pressed="false">Végétalisation <small></small></button>
+      <button class="chip" type="button" data-filter="toiture" aria-pressed="false">Toitures et couverture <small></small></button>
     </div>
     <p class="sr-only" id="gal-live" aria-live="polite"></p>
     <ul class="gallery" id="gallery">
-      <li data-cat="vegetal"><figure><button type="button"><img src="assets/realisations/toiture-vegetalisee-prairie-sm.webp" srcset="assets/realisations/toiture-vegetalisee-prairie-sm.webp 420w, assets/realisations/toiture-vegetalisee-prairie.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Toiture végétalisée en herbes hautes entre deux immeubles"></button><figcaption>Toiture végétalisée en prairie</figcaption></figure></li>
-      <li data-cat="bois"><figure><button type="button"><img src="assets/realisations/platelage-bois-urbain-sm.webp" srcset="assets/realisations/platelage-bois-urbain-sm.webp 560w, assets/realisations/platelage-bois-urbain.webp 1280w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="420" loading="lazy" alt="Terrasse en lames de bois sur le toit d'un immeuble, en ville"></button><figcaption>Terrasse bois en ville</figcaption></figure></li>
-      <li data-cat="toiture"><figure><button type="button"><img src="assets/realisations/couverture-bac-acier-sm.webp" srcset="assets/realisations/couverture-bac-acier-sm.webp 420w, assets/realisations/couverture-bac-acier.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Couverture en bac acier nervuré"></button><figcaption>Couverture bac acier</figcaption></figure></li>
-      <li data-cat="dalles"><figure><button type="button"><img src="assets/realisations/dalles-gres-vegetalisation-sm.webp" srcset="assets/realisations/dalles-gres-vegetalisation-sm.webp 560w, assets/realisations/dalles-gres-vegetalisation.webp 1170w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="451" loading="lazy" alt="Dalles claires sur plots le long d'une bande plantée"></button><figcaption>Dalles sur plots et bande plantée</figcaption></figure></li>
-      <li data-cat="vegetal"><figure><button type="button"><img src="assets/realisations/vegetalisation-extensive-sm.webp" srcset="assets/realisations/vegetalisation-extensive-sm.webp 420w, assets/realisations/vegetalisation-extensive.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Jardinière de plantes basses le long d'une façade, sur toiture"></button><figcaption>Végétalisation extensive</figcaption></figure></li>
-      <li data-cat="bois"><figure><button type="button"><img src="assets/realisations/platelage-bois-toiture-sm.webp" srcset="assets/realisations/platelage-bois-toiture-sm.webp 420w, assets/realisations/platelage-bois-toiture.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Grande terrasse en platelage bois sur un toit"></button><figcaption>Platelage bois sur toiture-terrasse</figcaption></figure></li>
-      <li data-cat="toiture"><figure><button type="button"><img src="assets/realisations/etancheite-coursive-sm.webp" srcset="assets/realisations/etancheite-coursive-sm.webp 420w, assets/realisations/etancheite-coursive.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Coursive avec revêtement d'étanchéité gris, chantier en cours"></button><figcaption>Coursive en cours de chantier</figcaption></figure></li>
-      <li data-cat="dalles"><figure><button type="button"><img src="assets/realisations/dalles-sur-plots-facade-sm.webp" srcset="assets/realisations/dalles-sur-plots-facade-sm.webp 420w, assets/realisations/dalles-sur-plots-facade.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Dalles sur plots le long d'une façade vitrée, avec caniveau"></button><figcaption>Dalles sur plots en pied de façade</figcaption></figure></li>
-      <li data-cat="bois"><figure><button type="button"><img src="assets/realisations/caillebotis-bois-patio-sm.webp" srcset="assets/realisations/caillebotis-bois-patio-sm.webp 420w, assets/realisations/caillebotis-bois-patio.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Caillebotis en bois posés sur une terrasse, au pied d'un escalier"></button><figcaption>Caillebotis bois</figcaption></figure></li>
-      <li data-cat="dalles"><figure><button type="button"><img src="assets/realisations/dalles-sur-plots-beton-sm.webp" srcset="assets/realisations/dalles-sur-plots-beton-sm.webp 420w, assets/realisations/dalles-sur-plots-beton.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Terrasse en dalles béton sur plots, entourée d'acrotères"></button><figcaption>Dalles béton sur plots</figcaption></figure></li>
-      <li data-cat="toiture"><figure><button type="button"><img src="assets/realisations/toiture-terrasse-batiment-sm.webp" srcset="assets/realisations/toiture-terrasse-batiment-sm.webp 560w, assets/realisations/toiture-terrasse-batiment.webp 1280w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="420" loading="lazy" alt="Toiture-terrasse d'un bâtiment de logements en brique"></button><figcaption>Toiture-terrasse d'un petit collectif</figcaption></figure></li>
-      <li data-cat="bois"><figure><button type="button"><img src="assets/realisations/platelage-bois-en-cours-sm.webp" srcset="assets/realisations/platelage-bois-en-cours-sm.webp 420w, assets/realisations/platelage-bois-en-cours.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Lames de bois en cours de pose sur une toiture"></button><figcaption>Platelage en cours de pose</figcaption></figure></li>
+      <li data-cat="vegetal"><figure><a href="assets/realisations/toiture-vegetalisee-prairie.webp"><img src="assets/realisations/toiture-vegetalisee-prairie-sm.webp" srcset="assets/realisations/toiture-vegetalisee-prairie-sm.webp 420w, assets/realisations/toiture-vegetalisee-prairie.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Toiture végétalisée en herbes hautes entre deux immeubles"></a><figcaption>Toiture végétalisée en prairie</figcaption></figure></li>
+      <li data-cat="bois"><figure><a href="assets/realisations/platelage-bois-urbain.webp"><img src="assets/realisations/platelage-bois-urbain-sm.webp" srcset="assets/realisations/platelage-bois-urbain-sm.webp 560w, assets/realisations/platelage-bois-urbain.webp 1280w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="420" loading="lazy" alt="Terrasse en lames de bois sur le toit d'un immeuble, en ville"></a><figcaption>Terrasse en lames bois sur un toit d'immeuble</figcaption></figure></li>
+      <li data-cat="toiture"><figure><a href="assets/realisations/couverture-bac-acier.webp"><img src="assets/realisations/couverture-bac-acier-sm.webp" srcset="assets/realisations/couverture-bac-acier-sm.webp 420w, assets/realisations/couverture-bac-acier.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Couverture en bac acier nervuré"></a><figcaption>Couverture bac acier</figcaption></figure></li>
+      <li data-cat="dalles"><figure><a href="assets/realisations/dalles-gres-vegetalisation.webp"><img src="assets/realisations/dalles-gres-vegetalisation-sm.webp" srcset="assets/realisations/dalles-gres-vegetalisation-sm.webp 560w, assets/realisations/dalles-gres-vegetalisation.webp 1170w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="451" loading="lazy" alt="Dalles claires sur plots le long d'une bande plantée"></a><figcaption>Dalles sur plots et bande plantée</figcaption></figure></li>
+      <li data-cat="vegetal"><figure><a href="assets/realisations/vegetalisation-extensive.webp"><img src="assets/realisations/vegetalisation-extensive-sm.webp" srcset="assets/realisations/vegetalisation-extensive-sm.webp 420w, assets/realisations/vegetalisation-extensive.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Jardinière de plantes basses le long d'une façade, sur toiture"></a><figcaption>Végétalisation extensive</figcaption></figure></li>
+      <li data-cat="bois"><figure><a href="assets/realisations/platelage-bois-toiture.webp"><img src="assets/realisations/platelage-bois-toiture-sm.webp" srcset="assets/realisations/platelage-bois-toiture-sm.webp 420w, assets/realisations/platelage-bois-toiture.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Grande terrasse en platelage bois sur un toit"></a><figcaption>Platelage bois sur toiture-terrasse</figcaption></figure></li>
+      <li data-cat="toiture"><figure><a href="assets/realisations/etancheite-coursive.webp"><img src="assets/realisations/etancheite-coursive-sm.webp" srcset="assets/realisations/etancheite-coursive-sm.webp 420w, assets/realisations/etancheite-coursive.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Coursive avec revêtement d'étanchéité gris, chantier en cours"></a><figcaption>Coursive pendant la pose du revêtement</figcaption></figure></li>
+      <li data-cat="dalles"><figure><a href="assets/realisations/dalles-sur-plots-facade.webp"><img src="assets/realisations/dalles-sur-plots-facade-sm.webp" srcset="assets/realisations/dalles-sur-plots-facade-sm.webp 420w, assets/realisations/dalles-sur-plots-facade.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Dalles sur plots le long d'une façade vitrée, avec caniveau"></a><figcaption>Dalles sur plots en pied de façade</figcaption></figure></li>
+      <li data-cat="bois"><figure><a href="assets/realisations/caillebotis-bois-patio.webp"><img src="assets/realisations/caillebotis-bois-patio-sm.webp" srcset="assets/realisations/caillebotis-bois-patio-sm.webp 420w, assets/realisations/caillebotis-bois-patio.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Caillebotis en bois posés sur une terrasse, au pied d'un escalier"></a><figcaption>Caillebotis bois au pied d'un escalier</figcaption></figure></li>
+      <li data-cat="dalles"><figure><a href="assets/realisations/dalles-sur-plots-beton.webp"><img src="assets/realisations/dalles-sur-plots-beton-sm.webp" srcset="assets/realisations/dalles-sur-plots-beton-sm.webp 420w, assets/realisations/dalles-sur-plots-beton.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Terrasse en dalles béton sur plots, entourée d'acrotères"></a><figcaption>Dalles béton sur plots</figcaption></figure></li>
+      <li data-cat="toiture"><figure><a href="assets/realisations/toiture-terrasse-batiment.webp"><img src="assets/realisations/toiture-terrasse-batiment-sm.webp" srcset="assets/realisations/toiture-terrasse-batiment-sm.webp 560w, assets/realisations/toiture-terrasse-batiment.webp 1280w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="420" loading="lazy" alt="Toiture-terrasse d'un bâtiment de logements en brique"></a><figcaption>Toiture-terrasse d'un petit immeuble en brique</figcaption></figure></li>
+      <li data-cat="bois"><figure><a href="assets/realisations/platelage-bois-en-cours.webp"><img src="assets/realisations/platelage-bois-en-cours-sm.webp" srcset="assets/realisations/platelage-bois-en-cours-sm.webp 420w, assets/realisations/platelage-bois-en-cours.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Lames de bois en cours de pose sur une toiture"></a><figcaption>Platelage en cours de pose</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -484,16 +484,16 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <section class="sec sec-off" id="entreprise">
   <div class="wrap split">
     <div>
-      <h2>Une petite entreprise, un seul interlocuteur</h2>
+      <h2>Qui suit votre chantier</h2>
     </div>
     <div class="body">
       <p>LHDH Solutions travaille dans l'étanchéité depuis 2022. La personne qui vient faire les métrés est celle qui suit le chantier et qui vous répond : pas de commercial entre vous et nous.</p>
       <p>Nous travaillons pour des particuliers, des syndics et des entreprises, sur quelques mètres carrés de balcon comme sur des toitures de bâtiments d'activité.</p>
       <ul class="facts">
         <li><b>Devis</b><span>Gratuit, après visite. Chaque poste est détaillé : matériaux, main-d'œuvre, évacuation des déchets. Le prix signé est le prix facturé, sauf avenant accepté par vous.</span></li>
-        <li><b>Délais</b><span>Devis envoyé dans les 48&nbsp;h qui suivent la visite. Démarrage en général sous une à deux semaines, selon la météo et l'ampleur du chantier.</span></li>
-        <li><b>Assurances</b><span>Décennale et responsabilité civile professionnelle. L'attestation d'assurance décennale est jointe à chaque devis.</span></li>
-        <li><b>Secteur</b><span>Toute l'Île-de-France, et jusqu'à 150&nbsp;km autour de Paris. Plus loin pour les entreprises et les copropriétés.</span></li>
+        <li><b>Démarrage</b><span>En général une à deux semaines après votre accord, selon la météo et l'ampleur du chantier.</span></li>
+        <li><b>Assurances</b><span>Décennale : pendant dix ans après la réception, elle couvre les désordres qui compromettent la solidité de l'ouvrage ou le rendent impropre à son usage, une infiltration par exemple. L'attestation est jointe à chaque devis. Pendant les travaux, notre responsabilité civile professionnelle couvre les dommages causés aux tiers.</span></li>
+        <li><b>Secteur</b><span>Toute l'Île-de-France, et jusqu'à 150&nbsp;km autour de Paris. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, nous pouvons souvent nous déplacer.</span></li>
       </ul>
     </div>
   </div>
@@ -502,36 +502,17 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <section class="sec sec-navy" id="deroulement">
   <div class="wrap">
     <h2>Comment ça se passe</h2>
-    <p class="intro">De votre premier message jusqu'à la réception des travaux.</p>
-    <ol class="steps">
-      <li><h3>Premier contact</h3><p>Vous décrivez le problème, photos à l'appui si possible. Nous vous recontactons sous 24&nbsp;h.</p></li>
+        <ol class="steps">
+      <li><h3>Premier contact</h3><p>Vous décrivez le problème, photos à l'appui si possible.</p></li>
       <li><h3>Visite sur place</h3><p>Diagnostic du support, relevés et métrés. Comptez une heure environ.</p></li>
       <li><h3>Devis</h3><p>Envoyé sous 48&nbsp;h, poste par poste, avec le système proposé et la raison de ce choix.</p></li>
-      <li><h3>Travaux et réception</h3><p>Chantier suivi de bout en bout, puis visite de réception ensemble et remise des documents.</p></li>
+      <li><h3>Travaux et réception</h3><p>À la fin du chantier, on fait le tour ensemble avant de signer la réception.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="normes">
-  <div class="wrap split">
-    <div>
-      <h2>Normes et garanties</h2>
-      <p style="color:var(--body)">L'assurance décennale couvre, pendant dix ans après la réception, les désordres qui compromettent la solidité de l'ouvrage ou le rendent impropre à son usage, une infiltration par exemple. Pendant les travaux, notre responsabilité civile professionnelle couvre les dommages causés aux tiers. L'attestation est jointe au devis.</p>
-    </div>
-    <div>
-      <p style="color:var(--body)">Nous posons selon les documents techniques unifiés (DTU) propres à chaque support :</p>
-      <ul class="dtu">
-        <li><b>DTU 43.1</b> toitures-terrasses sur béton</li>
-        <li><b>DTU 43.3</b> toitures en tôles d'acier nervurées</li>
-        <li><b>DTU 43.4</b> supports bois et panneaux dérivés</li>
-        <li><b>DTU 40.35</b> couverture en bac acier</li>
-        <li><b>DTU 51.4</b> platelages bois extérieurs</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-off" id="avis">
+<!-- Avis masqués tant que les originaux et les accords ne sont pas confirmés : retirer « hidden » pour les afficher -->
+<section class="sec sec-off" id="avis" hidden>
   <div class="wrap">
     <h2>Ce qu'en disent nos clients</h2>
     <div class="quotes">
@@ -552,29 +533,29 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   </div>
 </section>
 
-<section class="sec" id="faq">
+<section class="sec sec-off" id="faq">
   <div class="wrap">
     <h2>Questions qu'on nous pose souvent</h2>
     <div class="faq">
       <details><summary>Combien coûte une réfection de toiture-terrasse ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Tout dépend du système, de la surface et de l'état du support. Pour donner un ordre d'idée, une réfection se situe le plus souvent entre 80 et 180&nbsp;€ HT le m², fourni posé. Le prix exact se fixe après la visite, qui est gratuite.</p></details>
+        <p>Tout dépend du système, de la surface, de l'état du support et de l'accès au toit : deux terrasses de même taille peuvent varier du simple au double. C'est pour ça que le prix se fixe après la visite, qui est gratuite, et que le devis détaille chaque poste.</p></details>
       <details><summary>Combien de temps dure une étanchéité ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Bien posée et entretenue, entre 15 et 25&nbsp;ans selon le système. Un nettoyage des évacuations et un coup d'œil aux relevés une fois par an suffisent souvent à éviter les mauvaises surprises.</p></details>
+        <p>Bien posée et entretenue, entre 15 et 25&nbsp;ans selon le système. Un nettoyage des évacuations et un coup d'œil aux relevés une fois par an permettent de repérer un relevé décollé avant qu'il ne fuie.</p></details>
       <details><summary>Intervenez-vous en urgence sur une fuite ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <p>Oui. Choisissez « Fuite en cours » dans le <a href="#devis" data-fuite>formulaire</a> ou écrivez à <a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a> avec des photos en pièce jointe. Les fuites passent avant le reste.</p></details>
       <details><summary>Bitume ou résine, que choisir ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <p>Sur une toiture-terrasse en béton, le bicouche bitume modifié reste la solution la plus courante. La résine est plus adaptée aux balcons, aux terrasses circulables, aux parkings et aux formes compliquées. On vous conseille après avoir vu le support.</p></details>
       <details><summary>Jusqu'où vous déplacez-vous ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150&nbsp;km autour de Paris pour les particuliers. Pour les entreprises et les copropriétés, la distance n'est pas un problème.</p></details>
+        <p>Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150&nbsp;km autour de Paris pour les particuliers. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, nous pouvons souvent nous déplacer.</p></details>
     </div>
   </div>
 </section>
 
-<section class="sec sec-off" id="contact">
+<section class="sec" id="contact">
   <div class="wrap contact">
     <div class="contact-info">
       <h2>Demander un devis</h2>
-      <p>Quelques lignes suffisent. Nous vous recontactons sous 24&nbsp;h pour caler une visite.</p>
+      <p>Nous vous recontactons sous 24&nbsp;h pour caler une visite.</p>
       <ul class="coords">
         <li data-tel-row hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Téléphone</small><a data-tel href="#"><span data-tel-label></span></a></span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small><a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a></span></li>
@@ -585,33 +566,18 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
     </div>
 
     <form class="form" id="devis" method="post" action="#" novalidate>
-      <h3>Votre projet</h3>
-      <p class="form-sub">Les champs marqués * sont obligatoires.</p>
+      <p class="form-sub">Indiquez la commune du chantier et comment vous joindre. Les champs marqués * sont obligatoires.</p>
 
-      <div class="row">
-        <div class="f"><label for="f-prenom">Prénom *</label><input id="f-prenom" name="prenom" autocomplete="given-name" required aria-describedby="e-prenom"><span class="err" id="e-prenom"></span></div>
-        <div class="f"><label for="f-nom">Nom <span class="opt">(facultatif)</span></label><input id="f-nom" name="nom" autocomplete="family-name"></div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-contact-hint e-contact e-tel"><span class="err" id="e-tel"></span></div>
-        <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-contact-hint e-contact e-email"><span class="err" id="e-email"></span></div>
-      </div>
-      <p class="hint" id="e-contact-hint">Un téléphone ou un email suffit pour qu'on vous recontacte.</p>
-      <span class="err" id="e-contact" style="margin:-.6rem 0 1rem"></span>
-
-      <div class="row">
-        <div class="f"><label for="f-lieu">Ville ou code postal du chantier *</label><input id="f-lieu" name="lieu" autocomplete="postal-code" required aria-describedby="e-lieu"><span class="err" id="e-lieu"></span></div>
-        <div class="f"><label for="f-profil">Vous êtes <span class="opt">(facultatif)</span></label>
-          <select id="f-profil" name="profil">
-            <option value="">Choisir</option>
-            <option>Particulier</option>
-            <option>Syndic ou conseil syndical</option>
-            <option>Gestionnaire de biens</option>
-            <option>Entreprise</option>
-            <option>Autre</option>
-          </select></div>
-      </div>
-
+      <div class="f"><label for="f-prenom">Prénom *</label><input id="f-prenom" name="prenom" autocomplete="given-name" required aria-describedby="e-prenom"><span class="err" id="e-prenom"></span></div>
+      <fieldset class="contact-pair" aria-describedby="e-contact-hint e-contact">
+        <legend>Comment vous joindre * <span class="opt">(un téléphone ou un email suffit)</span></legend>
+        <div class="row">
+          <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+          <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        </div>
+        <span class="err" id="e-contact"></span>
+      </fieldset>
+      <div class="f"><label for="f-lieu">Commune ou code postal du chantier *</label><input id="f-lieu" name="lieu" autocomplete="postal-code" required aria-describedby="e-lieu"><span class="err" id="e-lieu"></span></div>
       <div class="f"><label for="f-projet">Type de travaux *</label>
         <select id="f-projet" name="projet" required aria-describedby="e-projet">
           <option value="">Choisir</option>
@@ -624,16 +590,30 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
           <option>Bac acier, bâtiment d'activité</option>
           <option>Autre</option>
         </select><span class="err" id="e-projet"></span></div>
-
-      <div class="row">
-        <div class="f"><label for="f-surface">Surface approximative <span class="opt">(facultatif)</span></label>
-          <select id="f-surface" name="surface"><option value="">Je ne sais pas</option><option>Moins de 50&nbsp;m²</option><option>50 à 150&nbsp;m²</option><option>150 à 500&nbsp;m²</option><option>Plus de 500&nbsp;m²</option></select></div>
-        <div class="f"><label for="f-delai">Pour quand ? <span class="opt">(facultatif)</span></label>
-          <select id="f-delai" name="delai"><option value="">Pas de préférence</option><option>Dès que possible</option><option>Dans le mois</option><option>Dans 2 à 6 mois</option><option>Plus tard</option></select></div>
-      </div>
-
-      <div class="f"><label for="f-desc">Quelques mots sur le chantier <span class="opt">(facultatif)</span></label>
-        <textarea id="f-desc" name="description" maxlength="1500"></textarea></div>
+      <div class="f"><label for="f-desc">Ce que vous avez constaté <span class="opt">(facultatif)</span></label>
+        <textarea id="f-desc" name="description" maxlength="1500"></textarea>
+        <p class="hint">Des photos aident beaucoup : envoyez-les à <a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a> après votre demande.</p></div>
+      <details class="more">
+        <summary>Ajouter des précisions <span class="opt">(facultatif)</span></summary>
+        <div class="row">
+          <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name"></div>
+          <div class="f"><label for="f-profil">Vous êtes</label>
+            <select id="f-profil" name="profil">
+              <option value="">Choisir</option>
+              <option>Particulier</option>
+              <option>Syndic ou conseil syndical</option>
+              <option>Gestionnaire de biens</option>
+              <option>Entreprise</option>
+              <option>Autre</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="f-surface">Surface approximative</label>
+            <select id="f-surface" name="surface"><option value="">Je ne sais pas</option><option>Moins de 50&nbsp;m²</option><option>50 à 150&nbsp;m²</option><option>150 à 500&nbsp;m²</option><option>Plus de 500&nbsp;m²</option></select></div>
+          <div class="f"><label for="f-delai">Pour quand ?</label>
+            <select id="f-delai" name="delai"><option value="">Pas de préférence</option><option>Dès que possible</option><option>Dans le mois</option><option>Dans 2 à 6 mois</option><option>Plus tard</option></select></div>
+        </div>
+      </details>
 
       <div class="hp" aria-hidden="true"><label for="f-hpx">Laisser vide</label><input id="f-hpx" name="hpx_field" tabindex="-1" autocomplete="off"></div>
 
@@ -704,7 +684,7 @@ var LHDH = {
   function loadScript(src, sri) {
     return new Promise(function (ok, ko) {
       var s = document.createElement('script');
-      s.src = src; s.integrity = sri; s.crossOrigin = 'anonymous';
+      s.src = src; s.integrity = sri;
       s.onload = ok; s.onerror = ko; document.head.appendChild(s);
     });
   }
@@ -720,11 +700,13 @@ var LHDH = {
   $('#year').textContent = new Date().getFullYear();
 
   /* Barre d'action en bas d'écran (tablette et mobile) */
-  var mbar = $('#mbar'), hero = $('.hero'), contact = $('#devis');
+  var mbar = $('#mbar'), heroCta = $('.hero-actions'), formEl = $('#devis');
   function onScroll() {
-    var past = window.scrollY > hero.offsetHeight * .7;
-    var atForm = contact.getBoundingClientRect().top < window.innerHeight * .6;
-    mbar.classList.toggle('show', past && !atForm);
+    var past = heroCta.getBoundingClientRect().bottom < 0;
+    var atForm = formEl.getBoundingClientRect().top < window.innerHeight * .85;
+    var show = past && !atForm;
+    mbar.classList.toggle('show', show);
+    mbar.inert = !show;
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -737,6 +719,7 @@ var LHDH = {
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     document.body.style.overflow = open ? 'hidden' : '';
     behind.forEach(function (el) { if (el) el.inert = open; });
+    if (!open) onScroll();
     if (open) $('a', menu).focus();
   }
   burger.addEventListener('click', function () { setMenu(menu.hidden); });
@@ -765,6 +748,11 @@ var LHDH = {
 
   /* Photos : tri par type */
   var items = $$('#gallery li');
+  $('.filters').hidden = false;
+  $$('.chip').forEach(function (c) {
+    var f = c.dataset.filter;
+    $('small', c).textContent = items.filter(function (li) { return f === 'all' || li.dataset.cat === f; }).length;
+  });
   $$('.chip').forEach(function (c) {
     c.addEventListener('click', function () {
       $$('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c); });
@@ -777,20 +765,20 @@ var LHDH = {
 
   /* Visionneuse */
   var lb = $('#lb'), lbImg = $('#lb-img'), cur = 0, list = [];
-  function full(img) { return img.getAttribute('src').replace('-sm.webp', '.webp'); }
   function show(i) {
     cur = (i + list.length) % list.length;
     var img = $('img', list[cur]);
-    lbImg.src = full(img); lbImg.alt = img.alt;
+    lbImg.src = $('a', list[cur]).getAttribute('href'); lbImg.alt = img.alt;
     $('#lb-cap').textContent = $('figcaption', list[cur]).textContent;
     $('#lb-count').textContent = (cur + 1) + ' / ' + list.length;
   }
   items.forEach(function (li) {
-    $('button', li).addEventListener('click', function () {
+    $('a', li).addEventListener('click', function (e) {
+      if (!lb.showModal) return;
+      e.preventDefault();
       list = items.filter(function (x) { return !x.hidden; });
       show(list.indexOf(li));
-      if (lb.showModal) { lb.showModal(); document.body.style.overflow = 'hidden'; }
-      else window.open(full($('img', li)));
+      lb.showModal(); document.body.style.overflow = 'hidden';
     });
   });
   lb.addEventListener('close', function () { document.body.style.overflow = ''; });
@@ -811,9 +799,9 @@ var LHDH = {
   });
 
   /* Formulaire de devis */
-  var form = $('#devis'), status = $('#form-status'), btn = $('.submit', form), btnText = btn.textContent, lastData = null;
+  var form = formEl, status = $('#form-status'), btn = $('.submit', form), btnText = btn.textContent, lastData = null;
   btn.disabled = false;
-  var EMAILJS = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';
+  var EMAILJS = 'assets/vendor/email.min.js';
   var EMAILJS_SRI = 'sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS';
   var emailjsReady = null;
   function getEmailjs() {
@@ -827,15 +815,19 @@ var LHDH = {
     if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     return !msg;
   }
-  var TEL = /^(?:(?:\+|00)33[\s.-]?|0)[1-9](?:[\s.-]?\d{2}){4}$/;
+  function telOk(t) {
+    var d = t.replace(/[\s.()-]/g, '');
+    if (/^0[1-9]\d{8}$/.test(d)) return true;                 /* France : 10 chiffres */
+    return /^(?:\+|00)[1-9]\d{7,14}$/.test(d);                  /* international */
+  }
   function validate() {
     var first = null;
     function check(good, input, id, msg) { if (!setErr(input, id, good ? '' : msg)) first = first || input; }
     var email = form.email.value.trim(), tel = form.tel.value.trim();
     check(form.prenom.value.trim(), form.prenom, 'e-prenom', 'Indiquez votre prénom.');
-    check(!tel || TEL.test(tel), form.tel, 'e-tel', 'Ce numéro ne semble pas complet (10 chiffres).');
+    check(!tel || telOk(tel), form.tel, 'e-tel', 'Ce numéro semble incomplet. Exemple : 06 12 34 56 78, ou +32 … pour un numéro étranger.');
     check(!email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), form.email, 'e-email', 'Cette adresse email semble incomplète.');
-    if (!email && !tel) { setErr(null, 'e-contact', 'Indiquez un téléphone ou un email.'); form.tel.setAttribute('aria-invalid', 'true'); first = first || form.tel; }
+    if (!email && !tel) { setErr(null, 'e-contact', 'Indiquez au moins un téléphone ou un email.'); form.tel.setAttribute('aria-invalid', 'true'); form.email.setAttribute('aria-invalid', 'true'); first = first || form.tel; }
     else setErr(null, 'e-contact', '');
     check(form.lieu.value.trim(), form.lieu, 'e-lieu', 'Indiquez la ville ou le code postal du chantier.');
     check(form.projet.value, form.projet, 'e-projet', 'Choisissez un type de travaux.');
@@ -869,7 +861,7 @@ var LHDH = {
       surface: form.surface.value, delai: form.delai.value, desc: form.description.value.trim(),
       date: now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
     };
-    if (form.hpx_field.value) { done(d); return; }   /* robot : faux succès, rien n'est envoyé */
+    if (form.hpx_field.value) { fail(); return; }   /* champ anti-robot rempli : rien n'est envoyé, la saisie est conservée */
     btn.disabled = true; btn.textContent = 'Envoi en cours…';
     getEmailjs().then(function () {
       return emailjs.send(LHDH.emailjs.service, LHDH.emailjs.template, {
@@ -890,7 +882,9 @@ var LHDH = {
 
   /* Récapitulatif PDF, la bibliothèque n'est chargée qu'au clic */
   function recapPDF(d) {
-    if (!d) return;
+    var b = $('#dl-pdf');
+    if (!d || (b && b.disabled)) return;
+    if (b) b.disabled = true;
     var go = function () {
       var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, p = 18, y = 58;
       var a = function (s) {
@@ -909,7 +903,8 @@ var LHDH = {
        ['Type de travaux', d.projet], ['Surface', d.surface], ['Délai', d.delai]].forEach(function (r) {
         if (!r[1] || !String(r[1]).trim()) return;
         doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 100, 114); doc.text(r[0], p, y);
-        doc.setFont('helvetica', 'normal'); doc.setTextColor(26, 34, 46); doc.text(a(r[1]), p + 45, y); y += 8;
+        doc.setFont('helvetica', 'normal'); doc.setTextColor(26, 34, 46);
+        var v = doc.splitTextToSize(a(r[1]), W - 2 * p - 45); doc.text(v, p + 45, y); y += 3 + v.length * 5;
       });
       if (d.desc) {
         y += 4; doc.setFont('helvetica', 'bold'); doc.setTextColor(90, 100, 114); doc.text('Description', p, y); y += 7;
@@ -920,13 +915,14 @@ var LHDH = {
       if (y > 245) { doc.addPage(); y = 20; }
       y += 10; doc.setFillColor(238, 242, 247); doc.rect(p, y, W - 2 * p, 22, 'F');
       doc.setTextColor(15, 32, 64); doc.setFont('helvetica', 'bold'); doc.text('La suite', p + 5, y + 8);
-      doc.setFont('helvetica', 'normal'); doc.text('Nous vous recontactons sous 24 h pour organiser la visite.', p + 5, y + 15);
+      doc.setFont('helvetica', 'normal'); doc.text('Nous vous recontactons rapidement pour organiser la visite.', p + 5, y + 15);
       doc.save('demande-devis-LHDH.pdf');
+      if (b) b.disabled = false;
     };
     if (window.jspdf) return go();
-    loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+    loadScript('assets/vendor/jspdf.umd.min.js',
       'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk').then(go, function () {
-      var b = $('#dl-pdf'); if (b) b.textContent = 'Le récapitulatif n\'a pas pu être généré. Votre demande est bien partie.';
+      if (b) b.textContent = 'Le récapitulatif n\'a pas pu être généré. Votre demande est bien partie.';
     });
   }
 })();

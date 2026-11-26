@@ -11,7 +11,8 @@ En ligne : https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/
 | --- | --- |
 | `index.html` | la page (styles et script inclus) |
 | `mentions-legales.html`, `confidentialite.html` | pages légales — **les passages surlignés `[…]` sont à compléter** |
-| `assets/realisations/` | photos de chantier (`*-sm.jpg` = vignette 560 px, sinon 1280 px) |
+| `assets/realisations/` | photos de chantier en WebP (`*-sm.webp` = vignette, sinon grand format) |
+| `assets/fonts/`, `assets/vendor/` | polices et bibliothèques (EmailJS, jsPDF) hébergées sur le site |
 | `assets/og-image.jpg` | image de partage (réseaux sociaux) |
 | `robots.txt`, `sitemap.xml` | référencement |
 
@@ -21,14 +22,18 @@ En ligne : https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/
 - `emailjs` : clés du formulaire de devis (service EmailJS). Le gabarit EmailJS reçoit
   `from_name`, `from_email`, `reply_to`, `telephone`, `profil`, `projet`, `surface`, `delai`,
   `lieu`, `description`, `date_envoi`.
-- `debut` : date de début d'activité (compteur d'années d'expérience).
 
 ## Ajouter une photo de chantier
 
-1. Exporter deux versions : `nom.jpg` (1280 px max) et `nom-sm.jpg` (560 px max).
+1. Exporter deux versions en WebP : `nom.webp` (1280 px max) et `nom-sm.webp` (560 px max).
 2. Les déposer dans `assets/realisations/`.
-3. Copier un bloc `<li data-cat="…">` de la section `#realisations` et mettre à jour
-   le compteur du filtre correspondant.
+3. Copier un bloc `<li data-cat="…">` de la section `#realisations` et adapter les noms,
+   dimensions, texte alternatif et légende. Les compteurs des filtres se calculent seuls.
+
+## Avis clients
+
+La section `#avis` est masquée (attribut `hidden`) tant que les avis originaux et les accords
+de publication ne sont pas confirmés. Retirer `hidden` pour l'afficher.
 
 ## Domaine
 
