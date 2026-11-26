@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/sitemap.xml
