@@ -75,7 +75,7 @@
     {"@type": "Question", "name": "Bitume ou résine, que choisir ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Sur une toiture-terrasse en béton, le bicouche bitume modifié reste la solution la plus courante. La résine est plus adaptée aux balcons, aux terrasses circulables, aux parkings et aux formes compliquées. On vous conseille après avoir vu le support."}},
     {"@type": "Question", "name": "Jusqu'où vous déplacez-vous ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150 km autour de Paris pour les particuliers. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, nous pouvons souvent nous déplacer."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150 km autour de Paris pour les particuliers. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, on peut souvent se déplacer."}}
   ]
 }
 </script>
@@ -136,7 +136,7 @@ p + p { margin-top:.9rem; }
 .nav-links { display:flex; gap:1.6rem; list-style:none; }
 .nav-links a { display:block; padding:.4rem 0; text-decoration:none; color:var(--body); border-bottom:2px solid transparent; }
 .nav-links a:hover { color:var(--navy); }
-.nav-links a.active { color:var(--navy); border-color:var(--amber-l); }
+.nav-links a.active { color:var(--navy); border-color:var(--amber); }
 .nav-right { display:flex; align-items:center; gap:1rem; }
 .nav-tel { display:none; align-items:center; gap:6px; font-weight:600; color:var(--navy); text-decoration:none; white-space:nowrap; }
 .nav .btn { min-height:42px; padding:.5rem 1.1rem; font-size:1rem; }
@@ -173,7 +173,9 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 /* Ce que nous faisons */
 .trades { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
 .trade { background:#fff; padding:1.8rem; }
-.trade.wide { grid-row:span 2; }
+.trade.wide { grid-column:1 / -1; }
+.trade.wide ul { columns:2; column-gap:2.5rem; display:block; }
+.trade.wide li { break-inside:avoid; margin-bottom:.75rem; }
 .trade p { color:var(--body); }
 .trade ul { list-style:none; margin-top:1rem; display:grid; gap:.75rem; }
 .trade li { padding-left:1.1rem; position:relative; color:var(--body); }
@@ -185,14 +187,15 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .filters { display:flex; flex-wrap:wrap; gap:.3rem 1.4rem; margin-bottom:1.6rem; border-bottom:1px solid var(--line); }
 .chip { background:none; border:0; border-bottom:3px solid transparent; margin-bottom:-1px; padding:.55rem 0; cursor:pointer; font-weight:600; color:var(--muted); }
 .chip:hover { color:var(--navy); }
-.chip[aria-pressed="true"] { color:var(--navy); border-color:var(--amber-l); }
+.chip[aria-pressed="true"] { color:var(--navy); border-color:var(--amber); }
 .chip small { font-weight:400; color:var(--muted); margin-left:3px; font-size:.9em; }
-.gallery { list-style:none; columns:3 260px; column-gap:14px; }
-.gallery li { break-inside:avoid; margin-bottom:14px; }
+.gallery { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.gallery.short li.extra { display:none; }
+.more-photos { margin-top:1.4rem; }
 .gallery figure { position:relative; }
 .gallery a { display:block; cursor:zoom-in; }
 .gallery a:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
-.gallery img { width:100%; border-radius:4px; background:var(--off); }
+.gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; background:var(--off); }
 .gallery figcaption { font-size:.92rem; color:var(--muted); padding:.45rem 0 0; }
 
 .lb { border:0; padding:0; background:transparent; width:100vw; height:100vh; max-width:100vw; max-height:100vh; margin:0; }
@@ -287,6 +290,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .logo svg { color:var(--amber); }
 .site-foot .logo svg { color:var(--amber-l); }
 .site-foot .logo span { color:#AEB8C6; }
+.foot-about { margin-top:.9rem; max-width:22rem; }
 .foot-title { font-weight:600; color:#fff; margin-bottom:.6rem; }
 .site-foot ul { list-style:none; display:grid; gap:.4rem; }
 .site-foot a { color:#C9D1DC; text-decoration:none; }
@@ -303,6 +307,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   .hero figure { max-width:560px; }
   .hero figure img { aspect-ratio:4/3; }
   .steps { grid-template-columns:1fr 1fr; }
+  .gallery { grid-template-columns:1fr 1fr; }
   .quotes { grid-template-columns:1fr; gap:2rem; }
   .foot { grid-template-columns:1fr 1fr; }
 }
@@ -310,7 +315,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   .nav-links, .nav-right .btn, .nav-tel { display:none !important; }
   .burger { display:flex; }
   .trades { grid-template-columns:1fr; }
-  .trade.wide { grid-row:auto; }
+  .trade.wide ul { columns:1; }
   .mbar {
     display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px;
     position:fixed; left:0; right:0; bottom:0; z-index:180; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -325,9 +330,9 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   body { font-size:1rem; }
   .hero { padding-top:calc(var(--nav-h) + 28px); padding-bottom:44px; }
   .hero-actions .btn { width:100%; }
-  .gallery { columns:2; column-gap:8px; }
-  .gallery li { margin-bottom:8px; }
+  .gallery { grid-template-columns:1fr 1fr; gap:8px; }
   .gallery figcaption { font-size:.85rem; }
+  .filters { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; white-space:nowrap; }
   .steps { grid-template-columns:1fr; gap:1.4rem; }
   .facts li { grid-template-columns:1fr; gap:.1rem; }
   .row { grid-template-columns:1fr; }
@@ -380,7 +385,8 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   <a href="#travaux">Nos travaux</a>
   <a href="#realisations">Réalisations</a>
   <a href="#entreprise">L'entreprise</a>
-  <a href="#faq">Questions fréquentes</a>
+  <a href="#faq">Questions</a>
+  <a href="#contact">Contact</a>
   <a href="#devis" class="btn btn-cta">Demander un devis</a>
   <a data-tel href="#" class="btn btn-line" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
 </nav>
@@ -408,17 +414,17 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <section class="sec sec-off" id="travaux">
   <div class="wrap">
     <h2>Nos travaux d'étanchéité</h2>
-    <p class="intro">Le système se choisit d'abord selon le support. Sous chaque technique, la norme ou l'avis technique qui encadre la pose.</p>
+    <p class="intro">Tout dépend de ce qu'il y a sous l'étanchéité : béton, bac acier ou bois. Sous chaque technique, la norme ou l'avis technique qui encadre la pose.</p>
     <div class="trades">
       <article class="trade wide">
         <h3>Toitures sur béton</h3>
-        <p>C'est l'essentiel de nos chantiers : toits d'immeubles, de maisons, terrasses accessibles.</p>
+        <p>Toits d'immeubles, de maisons, terrasses accessibles.</p>
         <ul>
-          <li><b>Bicouche bitume autoprotégé</b>, pour les toitures non accessibles. <span class="norm">DTU 43.1</span></li>
-          <li><b>Bicouche sous gravillons</b>, pour les toitures techniques. <span class="norm">DTU 43.1</span></li>
-          <li><b>Toiture végétalisée</b>, avec étanchéité anti-racines, drainage et substrat. <span class="norm">DTU 43.1, règles professionnelles CSFE</span></li>
-          <li><b>Isolation inversée</b>, l'isolant posé au-dessus protège l'étanchéité. <span class="norm">DTU 43.1, avis technique de l'isolant</span></li>
-          <li><b>Dalles sur plots</b>, béton ou céramique, réglées de niveau. <span class="norm">DTU 43.1</span></li>
+          <li><b>Bicouche bitume autoprotégé</b> : la solution courante quand on ne marche pas sur le toit. <span class="norm">DTU 43.1</span></li>
+          <li><b>Bicouche sous gravillons</b> sur les toits techniques, avec groupes de ventilation ou édicules. <span class="norm">DTU 43.1</span></li>
+          <li><b>Toiture végétalisée</b> : membrane anti-racines, couche drainante, substrat. <span class="norm">DTU 43.1, règles professionnelles CSFE</span></li>
+          <li><b>Isolation inversée</b>. L'isolant est posé au-dessus et protège l'étanchéité du soleil et du gel. <span class="norm">DTU 43.1, avis technique de l'isolant</span></li>
+          <li><b>Dalles sur plots</b> en béton ou en céramique, réglées de niveau. <span class="norm">DTU 43.1</span></li>
           <li><b>Platelage bois</b> ou composite sur lambourdes. <span class="norm">DTU 43.1 et DTU 51.4</span></li>
           <li><b>Couvertines</b>, les protections métalliques posées sur le haut des murets.</li>
           <li><b>Résine polyuréthane</b>, circulable ou non, pour balcons, coursives et parkings. <span class="norm">Avis technique du fabricant</span></li>
@@ -468,6 +474,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
       <li data-cat="toiture"><figure><a href="assets/realisations/toiture-terrasse-batiment.webp"><img src="assets/realisations/toiture-terrasse-batiment-sm.webp" srcset="assets/realisations/toiture-terrasse-batiment-sm.webp 560w, assets/realisations/toiture-terrasse-batiment.webp 1280w" sizes="(min-width:1000px) 380px, 50vw" width="560" height="420" loading="lazy" alt="Toiture-terrasse d'un bâtiment de logements en brique"></a><figcaption>Toiture-terrasse d'un petit immeuble en brique</figcaption></figure></li>
       <li data-cat="bois"><figure><a href="assets/realisations/platelage-bois-en-cours.webp"><img src="assets/realisations/platelage-bois-en-cours-sm.webp" srcset="assets/realisations/platelage-bois-en-cours-sm.webp 420w, assets/realisations/platelage-bois-en-cours.webp 960w" sizes="(min-width:1000px) 380px, 50vw" width="420" height="560" loading="lazy" alt="Lames de bois en cours de pose sur une toiture"></a><figcaption>Platelage en cours de pose</figcaption></figure></li>
     </ul>
+    <button class="btn btn-line more-photos" type="button" id="more-photos" hidden>Voir les 12 photos</button>
   </div>
 </section>
 
@@ -488,12 +495,12 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
     </div>
     <div class="body">
       <p>LHDH Solutions travaille dans l'étanchéité depuis 2022. La personne qui vient faire les métrés est celle qui suit le chantier et qui vous répond : pas de commercial entre vous et nous.</p>
-      <p>Nous travaillons pour des particuliers, des syndics et des entreprises, sur quelques mètres carrés de balcon comme sur des toitures de bâtiments d'activité.</p>
+      <p>On travaille pour des particuliers, des syndics et des entreprises, sur quelques mètres carrés de balcon comme sur des toitures de bâtiments d'activité.</p>
       <ul class="facts">
         <li><b>Devis</b><span>Gratuit, après visite. Chaque poste est détaillé : matériaux, main-d'œuvre, évacuation des déchets. Le prix signé est le prix facturé, sauf avenant accepté par vous.</span></li>
         <li><b>Démarrage</b><span>En général une à deux semaines après votre accord, selon la météo et l'ampleur du chantier.</span></li>
         <li><b>Assurances</b><span>Décennale : pendant dix ans après la réception, elle couvre les désordres qui compromettent la solidité de l'ouvrage ou le rendent impropre à son usage, une infiltration par exemple. L'attestation est jointe à chaque devis. Pendant les travaux, notre responsabilité civile professionnelle couvre les dommages causés aux tiers.</span></li>
-        <li><b>Secteur</b><span>Toute l'Île-de-France, et jusqu'à 150&nbsp;km autour de Paris. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, nous pouvons souvent nous déplacer.</span></li>
+        <li><b>Secteur</b><span>Toute l'Île-de-France, et jusqu'à 150&nbsp;km autour de Paris. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, on peut souvent se déplacer.</span></li>
       </ul>
     </div>
   </div>
@@ -501,10 +508,10 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 
 <section class="sec sec-navy" id="deroulement">
   <div class="wrap">
-    <h2>Comment ça se passe</h2>
+    <h2>Comment on procède</h2>
         <ol class="steps">
       <li><h3>Premier contact</h3><p>Vous décrivez le problème, photos à l'appui si possible.</p></li>
-      <li><h3>Visite sur place</h3><p>Diagnostic du support, relevés et métrés. Comptez une heure environ.</p></li>
+      <li><h3>Visite sur place</h3><p>On regarde l'état du support, les relevés et les évacuations, et on prend les mesures.</p></li>
       <li><h3>Devis</h3><p>Envoyé sous 48&nbsp;h, poste par poste, avec le système proposé et la raison de ce choix.</p></li>
       <li><h3>Travaux et réception</h3><p>À la fin du chantier, on fait le tour ensemble avant de signer la réception.</p></li>
     </ol>
@@ -535,7 +542,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 
 <section class="sec sec-off" id="faq">
   <div class="wrap">
-    <h2>Questions qu'on nous pose souvent</h2>
+    <h2>Prix, durée, déplacement</h2>
     <div class="faq">
       <details><summary>Combien coûte une réfection de toiture-terrasse ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <p>Tout dépend du système, de la surface, de l'état du support et de l'accès au toit : deux terrasses de même taille peuvent varier du simple au double. C'est pour ça que le prix se fixe après la visite, qui est gratuite, et que le devis détaille chaque poste.</p></details>
@@ -546,7 +553,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
       <details><summary>Bitume ou résine, que choisir ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <p>Sur une toiture-terrasse en béton, le bicouche bitume modifié reste la solution la plus courante. La résine est plus adaptée aux balcons, aux terrasses circulables, aux parkings et aux formes compliquées. On vous conseille après avoir vu le support.</p></details>
       <details><summary>Jusqu'où vous déplacez-vous ?<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150&nbsp;km autour de Paris pour les particuliers. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, nous pouvons souvent nous déplacer.</p></details>
+        <p>Partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), et jusqu'à 150&nbsp;km autour de Paris pour les particuliers. Au-delà, indiquez la commune du chantier : pour une entreprise ou une copropriété, on peut souvent se déplacer.</p></details>
     </div>
   </div>
 </section>
@@ -555,7 +562,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   <div class="wrap contact">
     <div class="contact-info">
       <h2>Demander un devis</h2>
-      <p>Nous vous recontactons sous 24&nbsp;h pour caler une visite.</p>
+      <p>On vous rappelle sous 24&nbsp;h pour caler une visite.</p>
       <ul class="coords">
         <li data-tel-row hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Téléphone</small><a data-tel href="#"><span data-tel-label></span></a></span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small><a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a></span></li>
@@ -636,7 +643,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
           <svg width="18" height="24" aria-hidden="true"><use href="#i-drop"/></svg>
           <b>LHDH</b><span>Solutions</span>
         </a>
-        <p style="margin-top:.9rem;max-width:22rem">Étanchéité de toitures-terrasses, résine et terrasses accessibles en Île-de-France depuis 2022.</p>
+        <p class="foot-about">Entreprise d'étanchéité en Île-de-France, depuis 2022.</p>
       </div>
       <div>
         <p class="foot-title">Sur le site</p>
@@ -712,7 +719,7 @@ var LHDH = {
 
   /* Menu mobile : le reste de la page devient inerte tant qu'il est ouvert */
   var burger = $('#burger'), menu = $('#mmenu');
-  var behind = [$('main'), $('.site-foot'), mbar, $('.nav-links'), $('.nav .logo')];
+  var behind = [$('main'), $('.site-foot'), mbar, $('.nav-links'), $('.nav .logo'), $('.skip')];
   function setMenu(open) {
     menu.hidden = !open;
     burger.setAttribute('aria-expanded', open);
@@ -747,8 +754,15 @@ var LHDH = {
   });
 
   /* Photos : tri par type */
-  var items = $$('#gallery li');
+  var items = $$('#gallery li'), gal = $('#gallery'), moreBtn = $('#more-photos');
   $('.filters').hidden = false;
+  items.forEach(function (li, i) { if (i >= 6) li.classList.add('extra'); });
+  gal.classList.add('short'); moreBtn.hidden = false;
+  moreBtn.textContent = 'Voir les ' + items.length + ' photos';
+  moreBtn.addEventListener('click', function () {
+    gal.classList.remove('short'); moreBtn.hidden = true;
+    $('a', items[6]).focus();
+  });
   $$('.chip').forEach(function (c) {
     var f = c.dataset.filter;
     $('small', c).textContent = items.filter(function (li) { return f === 'all' || li.dataset.cat === f; }).length;
@@ -758,6 +772,7 @@ var LHDH = {
       $$('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c); });
       var f = c.dataset.filter;
       items.forEach(function (li) { li.hidden = f !== 'all' && li.dataset.cat !== f; });
+      if (f !== 'all') { gal.classList.remove('short'); moreBtn.hidden = true; }
       var n = items.filter(function (li) { return !li.hidden; }).length;
       $('#gal-live').textContent = n + ' photos affichées';
     });
@@ -805,10 +820,11 @@ var LHDH = {
   var EMAILJS_SRI = 'sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS';
   var emailjsReady = null;
   function getEmailjs() {
-    if (!emailjsReady) emailjsReady = loadScript(EMAILJS, EMAILJS_SRI).then(function () { emailjs.init({ publicKey: LHDH.emailjs.key }); });
+    if (!emailjsReady) emailjsReady = loadScript(EMAILJS, EMAILJS_SRI).then(function () { emailjs.init({ publicKey: LHDH.emailjs.key }); })
+      .catch(function (e) { emailjsReady = null; throw e; });
     return emailjsReady;
   }
-  form.addEventListener('focusin', function () { getEmailjs().catch(function () { emailjsReady = null; }); }, { once: true });
+  form.addEventListener('focusin', function () { getEmailjs().catch(function () {}); }, { once: true });
 
   function setErr(input, id, msg) {
     $('#' + id).textContent = msg || '';
@@ -839,8 +855,13 @@ var LHDH = {
     lastData = d; form.reset();
     btn.disabled = false; btn.textContent = btnText;
     status.className = 'form-status ok';
-    status.innerHTML = '<strong>Merci ' + esc(d.prenom) + ', votre demande est bien partie.</strong><br>Nous vous recontactons sous 24 h' +
-      (d.tel ? ' au ' + esc(d.tel) : ' à ' + esc(d.email)) + '.<br><button type="button" id="dl-pdf">Télécharger un récapitulatif (PDF)</button>';
+    var fuite = d.projet === 'Fuite en cours';
+    status.innerHTML = '<strong>Merci ' + esc(d.prenom) + ', votre demande est bien partie.</strong><br>' +
+      (fuite ? 'Une fuite passe avant le reste : on vous recontacte au plus vite' : 'On vous recontacte sous 24 h') +
+      (d.tel ? ' au ' + esc(d.tel) : ' à ' + esc(d.email)) + '.' +
+      (fuite && LHDH.tel ? '<br>Si l\'eau coule en ce moment, appelez directement le <a href="' + $('[data-tel]').href + '">' + esc(LHDH.tel) + '</a>.' : '') +
+      (fuite ? '<br>Si vous le pouvez, envoyez quelques photos à <a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a>.' : '') +
+      '<br><button type="button" id="dl-pdf">Télécharger un récapitulatif (PDF)</button>';
     $('#dl-pdf').addEventListener('click', function () { recapPDF(lastData); });
     status.focus();
   }
@@ -877,7 +898,7 @@ var LHDH = {
         description: 'Lieu du chantier : ' + d.lieu + '\n\n' + (d.desc || 'Pas de description.'),
         date_envoi: d.date
       });
-    }).then(function () { done(d); }, function (err) { emailjsReady = null; console.error('EmailJS', err); fail(); });
+    }).then(function () { done(d); }, function (err) { console.error('EmailJS', err); fail(); });
   });
 
   /* Récapitulatif PDF, la bibliothèque n'est chargée qu'au clic */
