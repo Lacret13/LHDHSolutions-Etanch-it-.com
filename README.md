@@ -5,6 +5,8 @@ HTML/CSS/JS statique, sans outil de build, publié par GitHub Pages depuis la br
 
 En ligne : https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/
 
+Les décisions prises sur le site sont dans [`_docs/DECISIONS.md`](_docs/DECISIONS.md).
+
 ## Fichiers
 
 | Fichier | Rôle |
