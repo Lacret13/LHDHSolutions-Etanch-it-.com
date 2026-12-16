@@ -7,7 +7,7 @@ Le dossier `_docs/` n'est pas publié par GitHub Pages (les dossiers commençant
 
 **D001 — Site statique d'une page, sans outil de build.** `index.html` contient styles et script. Publication par GitHub Pages depuis `main` : pousser sur `main` met en ligne.
 
-**D002 — Identité visuelle resserrée.** Bleu marine `#0F2040` + un seul accent ambre (`#B45309` pour les boutons, `#F59E0B` pour les repères). Polices Barlow (400, 600) et Barlow Condensed (700) : 3 graisses au total. Un seul rayon d'angle, 4 px. Aplats, aucun dégradé. Logo goutte en aplat ambre.
+**D002 — Identité visuelle resserrée.** Bleu marine `#0F2040` + un seul accent ambre (`#B45309` pour les boutons, `#F59E0B` pour les repères). Polices Barlow (400, 600) et Barlow Condensed (700) : 3 graisses au total. Un seul rayon d'angle, 4 px. Aplats, aucun dégradé, sauf dans le logo (voir D013). ~~Logo goutte en aplat ambre~~ : remplacé par D013.
 
 **D003 — Parti pris « bordereau de chantier ».** Le site doit ressembler au travail d'un artisan, pas à un gabarit : lignes franches, normes indiquées sous chaque technique, vraies photos de chantier. Sont exclus : pastille au-dessus du titre, rangée de compteurs, badges sur photo, bandeau d'engagements, grilles de cartes à icônes, étoiles et avatars, animations au défilement, tirets cadratins et points médians dans le texte. Un seul bouton d'action par écran.
 
@@ -29,8 +29,11 @@ Le dossier `_docs/` n'est pas publié par GitHub Pages (les dossiers commençant
 
 **D012 — Mise en ligne avant les informations du client** (16 décembre 2026). Le site est publié avec les pages légales encore incomplètes (passages `[…]` surlignés), sans téléphone et sans avis. Ces éléments s'ajoutent dès qu'ils sont fournis.
 
+**D013 — Le logo officiel est respecté tel quel** (16 décembre 2026). Goutte bleue en dégradé avec reflet, « LHDH » gris-bleu foncé `#2F3A45`, « SOLUTIONS » en petites capitales dessous. Fichiers tirés du document officiel de l'entreprise : `assets/logo-lhdh.png` (fond clair) et `assets/logo-lhdh-blanc.png` (texte blanc, pour les fonds bleu marine) ; favicon et icône d'écran d'accueil reprennent la goutte. Le logo source ne fait que 231 px : demander au client un fichier vectoriel (SVG, PDF ou AI) pour un rendu net sur les écrans haute définition.
+
 ## En attente d'informations du client
 
+- Logo en vectoriel (SVG, PDF ou AI), voir D013.
 - Téléphone (réglage `tel` de l'objet `LHDH`, en bas de `index.html`).
 - Mentions légales : forme juridique, SIREN/SIRET, adresse, assureur décennale et activités couvertes, médiateur de la consommation, directeur de la publication.
 - Avis réels (voir D007).

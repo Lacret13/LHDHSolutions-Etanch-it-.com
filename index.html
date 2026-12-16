@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0F2040">
 <!-- À remplacer par https://lhdh-solutions.fr/ quand le domaine sera rebranché -->
 <link rel="canonical" href="https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 28'%3E%3Cpath d='M11 0C11 0 0 10 0 17.5C0 23.3 4.9 28 11 28C17.1 28 22 23.3 22 17.5C22 10 11 0 11 0Z' fill='%23B45309'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
   "description": "Entreprise d'étanchéité en Île-de-France : toitures-terrasses, résine, végétalisation, terrasses accessibles et couverture bac acier.",
   "url": "https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/",
   "image": "https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/assets/og-image.jpg",
-  "logo": "https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/assets/apple-touch-icon.png",
+  "logo": "https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/assets/logo-lhdh.png",
   "email": "lhdhsolutions@hotmail.com",
   "foundingDate": "2022",
   "areaServed": [
@@ -130,9 +130,8 @@ p + p { margin-top:.9rem; }
 /* Navigation */
 .nav { position:fixed; inset:0 0 auto; z-index:200; height:var(--nav-h); background:#fff; border-bottom:1px solid var(--line); }
 .nav .wrap { height:100%; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
-.logo { display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--navy); }
-.logo b { font-family:var(--fh); font-size:1.45rem; font-weight:700; letter-spacing:.04em; }
-.logo span { font-family:var(--fh); font-size:1.45rem; font-weight:700; color:var(--muted); }
+.logo { display:flex; align-items:center; text-decoration:none; }
+.logo img { height:42px; width:auto; }
 .nav-links { display:flex; gap:1.6rem; list-style:none; }
 .nav-links a { display:block; padding:.4rem 0; text-decoration:none; color:var(--body); border-bottom:2px solid transparent; }
 .nav-links a:hover { color:var(--navy); }
@@ -271,10 +270,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 /* Pied de page */
 .site-foot { background:var(--navy); color:#C9D1DC; padding:3rem 0 2rem; font-size:.97rem; }
 .foot { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,.15); }
-.site-foot .logo { color:#fff; }
-.logo svg { color:var(--amber); }
-.site-foot .logo svg { color:var(--amber-l); }
-.site-foot .logo span { color:#AEB8C6; }
 .foot-about { margin-top:.9rem; max-width:22rem; }
 .foot-title { font-weight:600; color:#fff; margin-bottom:.6rem; }
 .site-foot ul { list-style:none; display:grid; gap:.4rem; }
@@ -337,14 +332,12 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
-  <symbol id="i-drop" viewBox="0 0 22 28"><path d="M11 0C11 0 0 10 0 17.5C0 23.3 4.9 28 11 28C17.1 28 22 23.3 22 17.5C22 10 11 0 11 0Z" fill="currentColor"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="LHDH Solutions, retour en haut de page">
-      <svg width="20" height="26" aria-hidden="true"><use href="#i-drop"/></svg>
-      <b>LHDH</b><span>Solutions</span>
+    <a href="#top" class="logo" title="Retour en haut de page">
+      <img src="assets/logo-lhdh.png" width="198" height="79" alt="LHDH Solutions">
     </a>
     <nav aria-label="Navigation principale">
       <ul class="nav-links">
@@ -589,9 +582,8 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#top" class="logo" aria-label="LHDH Solutions, retour en haut de page">
-          <svg width="18" height="24" aria-hidden="true"><use href="#i-drop"/></svg>
-          <b>LHDH</b><span>Solutions</span>
+        <a href="#top" class="logo" title="Retour en haut de page">
+          <img src="assets/logo-lhdh-blanc.png" width="198" height="79" alt="LHDH Solutions">
         </a>
         <p class="foot-about">Entreprise d'étanchéité en Île-de-France, depuis 2022.</p>
       </div>
