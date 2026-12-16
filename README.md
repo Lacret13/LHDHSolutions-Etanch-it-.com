@@ -32,8 +32,10 @@ En ligne : https://lacret13.github.io/LHDHSolutions-Etanch-it-.com/
 
 ## Avis clients
 
-La section `#avis` est masquée (attribut `hidden`) tant que les avis originaux et les accords
-de publication ne sont pas confirmés. Retirer `hidden` pour l'afficher.
+La section des avis a été retirée de la page (le dépôt est public : un bloc masqué resterait lisible).
+Elle se trouve dans l'historique : `git show a7aa082:index.html` (section `id="avis"`, et ses styles `.quotes`).
+Ne la remettre qu'avec des avis réels, cités tels quels, datés et publiés avec l'accord des clients,
+et rétablir alors le paragraphe « Avis clients » des mentions légales.
 
 ## Domaine
 

@@ -193,6 +193,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 .gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; background:var(--off); }
 .gallery figcaption { font-size:.92rem; color:var(--muted); padding:.45rem 0 0; }
 
+.lb:not([open]) { display:none; }
 .lb { border:0; padding:0; background:transparent; width:100vw; height:100vh; max-width:100vw; max-height:100vh; margin:0; }
 .lb::backdrop { background:rgba(8,14,26,.95); }
 .lb[open] { display:flex; align-items:center; justify-content:center; }
@@ -215,13 +216,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 
 /* Normes */
 
-/* Avis */
-.quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5rem; }
-.quotes article { border-left:3px solid var(--amber-l); padding-left:1.2rem; }
-.quotes blockquote { color:var(--body); }
-.quotes footer { margin-top:.9rem; font-size:.95rem; color:var(--muted); }
-.quotes footer b { color:var(--ink); }
-.reviews-note { margin-top:2rem; font-size:.9rem; color:var(--muted); }
 
 /* FAQ */
 .faq { max-width:52rem; border-top:1px solid var(--line); }
@@ -297,7 +291,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
   .hero .wrap, .contact { grid-template-columns:1fr; }
   .hero figure { max-width:560px; }
   .gallery { grid-template-columns:1fr 1fr; }
-  .quotes { grid-template-columns:1fr; gap:2rem; }
   .foot { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:860px) {
@@ -333,7 +326,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 <body>
 
 <a class="skip" href="#main">Aller au contenu</a>
-<noscript><style>.burger{display:none!important}@media(max-width:860px){.nav .wrap{flex-wrap:wrap;height:auto;padding-top:.5rem;padding-bottom:.5rem}.nav{height:auto}.nav-links{display:flex!important;flex-wrap:wrap;gap:.2rem 1rem}.nav-right{display:none}}</style></noscript>
+<noscript><style>.burger{display:none!important}@media(max-width:860px){.nav .wrap{flex-wrap:wrap;height:auto;padding-top:.5rem;padding-bottom:.5rem}.nav{height:auto;position:static}.nav-links{display:flex!important;flex-wrap:wrap;gap:.2rem 1rem}.nav-right{display:none}.hero{padding-top:28px}html{scroll-padding-top:0}}</style></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -404,6 +397,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 </section>
 
 <section class="sec sec-off" id="travaux">
+  <span id="prestations"></span><span id="systemes"></span>
   <div class="wrap">
     <h2>Nos travaux d'étanchéité</h2>
     <p class="intro">On ne pose pas le même système sur une dalle béton, un bac acier ou un plancher bois. La référence de pose est indiquée sous chaque technique.</p>
@@ -481,6 +475,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
 </dialog>
 
 <section class="sec sec-off" id="entreprise">
+  <span id="atouts"></span><span id="processus"></span><span id="garanties"></span><span id="avis"></span>
   <div class="wrap">
     <h2>Qui suit votre chantier</h2>
     <div class="lead-col">
@@ -493,28 +488,6 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
         <li><b>Assurances</b><span>Décennale : pendant dix ans après la réception, elle couvre les désordres qui compromettent la solidité de l'ouvrage ou le rendent impropre à son usage, une infiltration par exemple. L'attestation est jointe à chaque devis. Pendant les travaux, notre responsabilité civile professionnelle couvre les dommages causés aux tiers.</span></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- Avis masqués tant que les originaux et les accords ne sont pas confirmés : retirer « hidden » pour les afficher -->
-<section class="sec sec-off" id="avis" hidden>
-  <div class="wrap">
-    <h2>Ce qu'en disent nos clients</h2>
-    <div class="quotes">
-      <article>
-        <blockquote><p>« Fuite sur notre toiture-terrasse, ils sont passés dans les 48&nbsp;h. Le diagnostic était précis et depuis les travaux, plus aucune infiltration. »</p></blockquote>
-        <footer><b>Marc D.</b>, propriétaire à Vincennes&nbsp;(94)</footer>
-      </article>
-      <article>
-        <blockquote><p>« Devis clair, reçu rapidement, et chantier tenu dans les délais. Les dalles sur plots sont parfaitement posées. »</p></blockquote>
-        <footer><b>Sylvie R.</b>, syndic de copropriété à Boulogne&nbsp;(92)</footer>
-      </article>
-      <article>
-        <blockquote><p>« Réfection de l'étanchéité de notre entrepôt : bac acier, isolant et membrane PVC. Un seul contact pendant tout le chantier, ce qui change tout. »</p></blockquote>
-        <footer><b>Thomas B.</b>, gérant d'une PME à Marne-la-Vallée&nbsp;(77)</footer>
-      </article>
-    </div>
-    <p class="reviews-note">Avis transmis directement par nos clients et publiés avec leur accord. Ils ne font pas l'objet d'une vérification par un organisme tiers.</p>
   </div>
 </section>
 
@@ -552,16 +525,16 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
     <form class="form" id="devis" method="post" action="#" novalidate aria-labelledby="devis-titre">
       <p class="form-sub">Indiquez la commune du chantier et comment vous joindre. Les champs marqués * sont obligatoires.</p>
 
-      <div class="f"><label for="f-prenom">Prénom *</label><input id="f-prenom" name="prenom" autocomplete="given-name" required aria-describedby="e-prenom"><span class="err" id="e-prenom"></span></div>
+      <div class="f"><label for="f-prenom">Prénom *</label><input id="f-prenom" name="prenom" maxlength="60" autocomplete="given-name" required aria-describedby="e-prenom"><span class="err" id="e-prenom"></span></div>
       <fieldset class="contact-pair">
         <legend>Comment vous joindre * <span class="opt">(un téléphone ou un email suffit)</span></legend>
         <div class="row">
-          <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-tel e-contact"><span class="err" id="e-tel"></span></div>
-          <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email e-contact"><span class="err" id="e-email"></span></div>
+          <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" maxlength="25" inputmode="tel" autocomplete="tel" aria-describedby="e-tel e-contact"><span class="err" id="e-tel"></span></div>
+          <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="e-email e-contact"><span class="err" id="e-email"></span></div>
         </div>
         <span class="err" id="e-contact"></span>
       </fieldset>
-      <div class="f"><label for="f-lieu">Commune ou code postal du chantier *</label><input id="f-lieu" name="lieu" autocomplete="off" required aria-describedby="e-lieu"><span class="err" id="e-lieu"></span></div>
+      <div class="f"><label for="f-lieu">Commune ou code postal du chantier *</label><input id="f-lieu" name="lieu" maxlength="80" autocomplete="off" required aria-describedby="e-lieu"><span class="err" id="e-lieu"></span></div>
       <div class="f"><label for="f-projet">Type de travaux *</label>
         <select id="f-projet" name="projet" required aria-describedby="e-projet">
           <option value="">Choisir</option>
@@ -580,7 +553,7 @@ h1 { font-size:clamp(2.6rem,5.6vw,4.6rem); font-weight:700; margin-bottom:1.3rem
       <details class="more">
         <summary>Ajouter des précisions <span class="opt">(facultatif)</span></summary>
         <div class="row">
-          <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name"></div>
+          <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" maxlength="80" autocomplete="family-name"></div>
           <div class="f"><label for="f-profil">Vous êtes</label>
             <select id="f-profil" name="profil">
               <option value="">Choisir</option>
@@ -708,6 +681,15 @@ var LHDH = {
     if (open) $('a', menu).focus();
   }
   burger.addEventListener('click', function () { setMenu(menu.hidden); });
+  if (!('inert' in HTMLElement.prototype)) {
+    /* repli sans « inert » : la tabulation reste dans le menu et son bouton */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || menu.hidden) return;
+      var f = [burger].concat($$('a:not([hidden])', menu)), i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    });
+  }
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); }
@@ -816,7 +798,7 @@ var LHDH = {
     var email = form.email.value.trim(), tel = form.tel.value.trim();
     check(form.prenom.value.trim(), form.prenom, 'e-prenom', 'Indiquez votre prénom.');
     check(!tel || telOk(tel), form.tel, 'e-tel', 'Ce numéro semble incomplet. Exemple : 06 12 34 56 78, ou +32 … pour un numéro étranger.');
-    check(!email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), form.email, 'e-email', 'Cette adresse email semble incomplète.');
+    check(!email || (!form.email.validity.typeMismatch && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)), form.email, 'e-email', 'Cette adresse email semble incomplète.');
     if (!email && !tel) { setErr(null, 'e-contact', 'Indiquez au moins un téléphone ou un email.'); form.tel.setAttribute('aria-invalid', 'true'); form.email.setAttribute('aria-invalid', 'true'); first = first || form.tel; }
     else setErr(null, 'e-contact', '');
     check(form.lieu.value.trim(), form.lieu, 'e-lieu', 'Indiquez la ville ou le code postal du chantier.');
@@ -841,13 +823,16 @@ var LHDH = {
     $('#dl-pdf').addEventListener('click', function () { recapPDF(lastData); });
     status.focus();
   }
-  function fail() {
+  function fail(uncertainRef) {
     lock(false);
     btn.disabled = false; btn.textContent = btnText;
     status.className = 'form-status ko';
-    status.innerHTML = '<strong>La demande n\'est pas partie.</strong> Ce que vous avez saisi est conservé. Réessayez dans un instant, ou écrivez-nous à <a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a>.';
+    status.innerHTML = uncertainRef
+      ? '<strong>Pas de confirmation reçue.</strong> La connexion a peut-être coupé : votre demande (référence ' + esc(uncertainRef) + ') est peut-être déjà partie. Si vous réessayez, elle gardera la même référence et nous verrons le doublon. Vous pouvez aussi écrire à <a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a>.'
+      : '<strong>La demande n\'est pas partie.</strong> Ce que vous avez saisi est conservé. Réessayez dans un instant, ou écrivez-nous à <a href="mailto:lhdhsolutions@hotmail.com">lhdhsolutions@hotmail.com</a>.';
     status.focus();
   }
+  var pending = null;   /* { sig, ref } de la dernière tentative non confirmée */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     status.className = 'form-status'; status.textContent = '';
@@ -858,12 +843,19 @@ var LHDH = {
       profil: form.profil.value, lieu: form.lieu.value.trim(), projet: form.projet.value,
       surface: form.surface.value, delai: form.delai.value, desc: form.description.value.trim(),
       date: now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
-      ref: 'D' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 5).toUpperCase()
+      ref: ''
     };
+    var sig = JSON.stringify([d.prenom, d.nom, d.tel, d.email, d.profil, d.lieu, d.projet, d.surface, d.delai, d.desc]);
+    d.ref = pending && pending.sig === sig ? pending.ref
+      : 'D' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
     if (form.hpx_field.value) { fail(); return; }   /* champ anti-robot rempli : rien n'est envoyé, la saisie est conservée */
     btn.disabled = true; btn.textContent = 'Envoi en cours…'; lock(true);
+    pending = { sig: sig, ref: d.ref };
+    var sent = false;
     getEmailjs().then(function () {
-      return emailjs.send(LHDH.emailjs.service, LHDH.emailjs.template, {
+      sent = true;
+      var timeout = new Promise(function (ok, ko) { setTimeout(function () { ko({ timeout: true }); }, 20000); });
+      return Promise.race([timeout, emailjs.send(LHDH.emailjs.service, LHDH.emailjs.template, {
         from_name: (d.prenom + ' ' + d.nom).trim(),
         from_email: d.email || 'non renseigné',
         reply_to: d.email || '',
@@ -875,8 +867,13 @@ var LHDH = {
         lieu: d.lieu,
         description: 'Référence : ' + d.ref + '\nLieu du chantier : ' + d.lieu + '\n\n' + (d.desc || 'Pas de description.'),
         date_envoi: d.date
-      });
-    }).then(function () { done(d); }, function (err) { console.error('EmailJS', err); fail(); });
+      })]);
+    }).then(function () { pending = null; done(d); }, function (err) {
+      console.error('EmailJS', err);
+      /* refus explicite du service (4xx) : rien n'est parti. Sinon (réseau, délai) : résultat incertain */
+      var refused = !sent || (err && err.status >= 400 && err.status < 500);
+      fail(refused ? null : d.ref);
+    });
   });
 
   /* Récapitulatif PDF, la bibliothèque n'est chargée qu'au clic */
@@ -889,7 +886,7 @@ var LHDH = {
       var a = function (s) {
         return String(s).replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/€/g, 'EUR').replace(/[–—]/g, '-')
           .replace(/[’‘]/g, "'").replace(/[«»“”]/g, '"').replace(/…/g, '...')
-          .replace(/[^\n\x20-\x7E\xA0-\xFF]/g, '');
+          .replace(/[^\n\x20-\x7E\xA0-\xFF]/g, '?');
       };
       doc.setFillColor(15, 32, 64); doc.rect(0, 0, W, 40, 'F');
       doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('LHDH Solutions', p, 20);
@@ -901,11 +898,13 @@ var LHDH = {
       [['Référence', d.ref], ['Nom', d.prenom + ' ' + d.nom], ['Téléphone', d.tel], ['Email', d.email], ['Profil', d.profil], ['Lieu du chantier', d.lieu],
        ['Type de travaux', d.projet], ['Surface', d.surface], ['Délai', d.delai]].forEach(function (r) {
         if (!r[1] || !String(r[1]).trim()) return;
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 100, 114); doc.text(r[0], p, y);
-        doc.setFont('helvetica', 'normal'); doc.setTextColor(26, 34, 46);
+        doc.setFontSize(10);
         var v = doc.splitTextToSize(a(r[1]), W - 2 * p - 45);
-        if (y + v.length * 5 > 275) { doc.addPage(); y = 20; }
-        doc.text(v, p + 45, y); y += 3 + v.length * 5;
+        if (y + Math.min(v.length, 3) * 5 > 275) { doc.addPage(); y = 20; }
+        doc.setFont('helvetica', 'bold'); doc.setTextColor(90, 100, 114); doc.text(r[0], p, y);
+        doc.setFont('helvetica', 'normal'); doc.setTextColor(26, 34, 46);
+        v.forEach(function (l) { if (y > 275) { doc.addPage(); y = 20; } doc.text(l, p + 45, y); y += 5; });
+        y += 3;
       });
       if (d.desc) {
         y += 4; doc.setFont('helvetica', 'bold'); doc.setTextColor(90, 100, 114); doc.text('Description', p, y); y += 7;
