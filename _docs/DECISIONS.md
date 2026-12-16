@@ -35,7 +35,7 @@ Le dossier `_docs/` n'est pas publié par GitHub Pages (les dossiers commençant
 
 - Logo en vectoriel (SVG, PDF ou AI), voir D013.
 - Téléphone (réglage `tel` de l'objet `LHDH`, en bas de `index.html`).
-- Mentions légales : forme juridique, SIREN/SIRET, adresse, assureur décennale et activités couvertes, médiateur de la consommation, directeur de la publication.
+- Mentions légales : forme juridique, SIRET (le SIREN 939 284 550 est renseigné), adresse, assureur décennale et activités couvertes, médiateur de la consommation, directeur de la publication.
 - Avis réels (voir D007).
 - Confirmation que les photos sont des chantiers LHDH, avec lieu, année, surface ; une photo du gérant ou de l'équipe.
 - Domaine `lhdh-solutions.fr` et email sur ce domaine (voir D010).
